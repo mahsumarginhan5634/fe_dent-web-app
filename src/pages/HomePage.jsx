@@ -126,7 +126,7 @@ const HomePage = () => {
                         {heroSlides[currentSlide].subtitle}
                     </p>
                     <button
-                        onClick={() => navigate(Paths.APPOINTMENTS_PAGE)}
+                        onClick={() => navigate(Paths.TAKE_APPOINTMENTS_PAGE)}
                         className="cursor-pointer bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-blue-50 transition-colors duration-300"
                     >
                         Randevu Al
@@ -305,7 +305,7 @@ const HomePage = () => {
                     Sağlıklı ve mutlu gülüşler için ilk adımı atın
                 </p>
                 <button
-                    onClick={() => navigate(Paths.APPOINTMENTS_PAGE)}
+                    onClick={() => navigate(Paths.TAKE_APPOINTMENTS_PAGE)}
                     className="cursor-pointer bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-blue-50 transition-colors duration-300"
                 >
                     Randevu Al

@@ -14,7 +14,6 @@ export default function Navbar() {
         { id: Paths.HOME_PAGE, label: '🏠 Ana Sayfa' },
         { id: Paths.ABOUT_US_PAGE, label: '👨‍⚕️ Hakkımızda' },
         { id: Paths.TREATMENTS_PAGE, label: '🦷 Tedaviler' },
-        { id: Paths.APPOINTMENTS_PAGE, label: '📅 Randevu Al' },
         { id: Paths.CONTACT_PAGE, label: '📞 İletişim' },
         { id: Paths.LOGIN_PAGE , label: 'Giriş Yap'},
         { id: Paths.REGISTER_PAGE , label: 'Kayıt Ol'},
@@ -24,9 +23,9 @@ export default function Navbar() {
     return (
         <div className="bg-gradient-to-br from-blue-50 to-indigo-100">
             {/* Navbar */}
-            <nav className="bg-white shadow-lg sticky top-0 z-50">
+            <nav className="bg-white shadow-lg fixed w-full top-0 z-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-center h-16">
+                    <div className="flex justify-center gap-5 items-center h-16">
                         {/* Logo */}
                         <Link to={Paths.HOME_PAGE} className="flex items-center cursor-pointer">
                             <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">

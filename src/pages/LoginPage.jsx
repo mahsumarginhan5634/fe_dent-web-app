@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Paths } from "../route/paths.js";
 import { useInView } from "../custom-hooks/useInView";
+import {useNavigate} from "react-router-dom";
 
 function LoginPage() {
     const [identifier, setIdentifier] = useState("");
@@ -10,10 +11,12 @@ function LoginPage() {
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
     const [fadeInPage, setFadeInPage] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         setTimeout(() => setFadeInPage(true), 100); // sayfa ilk açıldığında animasyon
     }, []);
+
 
     const [refLeft, isVisibleLeft] = useInView({ threshold: 0.2 });
     const [refRight, isVisibleRight] = useInView({ threshold: 0.2 });
@@ -43,7 +46,8 @@ function LoginPage() {
         setErrors({});
         try {
             await new Promise((res) => setTimeout(res, 900));
-            alert(`Başarıyla giriş yapıldı!\n${identifier} (remember: ${remember})`);
+            localStorage.setItem("token","admin");
+            navigate(Paths.APPOINTMENTS_PANEL_PAGE)
         } catch (err) {
             setErrors({ form: "Giriş sırasında bir hata oluştu. Lütfen tekrar deneyin." });
         } finally {
@@ -52,7 +56,7 @@ function LoginPage() {
     };
 
     return (
-        <div className="max-w-4xl w-full mx-auto px-4">
+        <div className="max-w-4xl w-full mx-auto px-4 bg-[white] rounded-lg">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <div
                     ref={refLeft}
@@ -137,7 +141,7 @@ function LoginPage() {
                                 <span className="text-slate-600">Beni Hatırla</span>
                             </label>
 
-                            <a href="#" className="text-sm text-blue-600 hover:underline">Şifremi Unuttum?</a>
+                            <a href={Paths.FORGOT_PASSWORD_PAGE} className="text-sm text-blue-600 hover:underline">Şifremi Unuttum?</a>
                         </div>
 
                         <button

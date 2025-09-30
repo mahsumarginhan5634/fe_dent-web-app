@@ -8,7 +8,7 @@ function App() {
     <>
         <Router>
             <Navbar/>
-            <main className={"bg-gradient-to-br from-white via-sky-50 to-slate-50 min-h-screen flex items-center justify-center p-6"}>
+            <main className={"p-20 bg-gradient-to-br from-white via-sky-50 to-slate-50 min-h-screen flex items-center justify-center p-6"}>
                 <PageRoutes/>
             </main>
         </Router>
